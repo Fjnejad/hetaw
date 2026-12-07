@@ -14,4 +14,4 @@ The six content pages are generated from `tools/build_site.py` (shared header, f
 
 ## Booking page
 
-`book.html` + `assets/book.css` + `assets/book.js`. Runs in the browser only: the visitor picks a slot and the page prepares an email to fahrnaz@hetaw.de. Availability is set in the `C` object at the top of `assets/book.js` (hours, weekdays, `blocked` days, and `booked` for confirmed calls as `'YYYY-MM-DD HH:MM'` Berlin time). Bump the `?v=` stamp for book.js in `tools/build_site.py` after changing it.
+`book.html` + `assets/book.css`. A button that opens the Google Calendar appointment schedule "HETAW call with Fahrnaz" (plain link, no embed). The link is `BOOK_URL` in `tools/build_site.py`; hours and availability are managed in Google Calendar.
