@@ -22,13 +22,14 @@ def head(title, desc, path, extra=""):
 <meta name="theme-color" content="#0B1A33">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=20261108j">{extra}
+<link rel="stylesheet" href="assets/style.css?v=20261207a">{extra}
 </head>
 <body>
 '''
 
 NAV = [("how-it-works.html", "How it works"), ("for-practices.html", "For practices"),
-       ("for-partners.html", "For partners"), ("about.html", "About")]
+       ("for-partners.html", "For partners"), ("about.html", "About"),
+       ("book.html", "Book a call")]
 
 def masthead(current):
     links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>\n      ' for h, t in NAV)
@@ -64,7 +65,7 @@ def contact(heading, intro=None, cards=True):
       <div>
         <p class="overline light">What you can do now</p>
         <h2>{heading}</h2>
-{intro_html}        <p class="cta-next">Each button opens a short pre-addressed email. You will hear back within two working days with a proposal for a 20-minute call. Or write directly: <a class="mail" href="mailto:{MAIL}">{MAIL}</a></p>
+{intro_html}        <p class="cta-next">Each button opens a short pre-addressed email. You will hear back within two working days with a proposal for a 20-minute call. Or write directly: <a class="mail" href="mailto:{MAIL}">{MAIL}</a>. You can also <a class="mail" href="book.html">pick a time for a 30-minute call</a>.</p>
       </div>
 {cards_html}    </div>
   </div>
@@ -83,7 +84,7 @@ def contact(heading, intro=None, cards=True):
 </section>
 
 </main>
-<script src="assets/motion.js?v=20261108j" defer></script>
+<script src="assets/motion.js?v=20261207a" defer></script>
 </body>
 </html>
 '''
@@ -448,7 +449,7 @@ about = head("About HETAW", "HETAW is a pre-incorporation digital-health venture
       <p class="lp-kicker">About</p>
       <h1>Founded in Berlin by a data scientist who read the diagnostic-delay numbers and did not accept them.</h1>
       <p class="lp-lede">HETAW is a pre-incorporation digital-health venture in Berlin. It is built as research first, with clinicians, epidemiologists and endometriosis centres.</p>
-      <div class="lp-actions"><a class="pill pill-solid" href="mailto:fahrnaz@hetaw.de?subject=HETAW%20%E2%80%94%20enquiry&body=Hello%20Fahrnaz%2C%0A%0A">Write to Fahrnaz</a><a class="pill pill-ghost" href="how-it-works.html">How it works</a></div>
+      <div class="lp-actions"><a class="pill pill-solid" href="mailto:fahrnaz@hetaw.de?subject=HETAW%20%E2%80%94%20enquiry&body=Hello%20Fahrnaz%2C%0A%0A">Write to Fahrnaz</a><a class="pill pill-ghost" href="book.html">Book a call</a></div>
       
     </div>
   </div>
@@ -493,7 +494,76 @@ about = head("About HETAW", "HETAW is a pre-incorporation digital-health venture
 
 ''' + contact("Get in touch.", cards=False).replace("{CTA_SINGLE}","mailto:fahrnaz@hetaw.de?subject=HETAW%20%E2%80%94%20enquiry&body=Hello%20Fahrnaz%2C%0A%0A").replace("{CTA_LABEL}","Write to Fahrnaz")
 
+# ---------------------------------------------------------------- book a call
+book = head("Book a call with HETAW", "Pick a time for a 30-minute video call with Fahrnaz Jayrannejad, founder of HETAW. Weekdays 10:00–12:00 and 17:00–19:00 Berlin time.",
+            "book.html", '\n<link rel="stylesheet" href="assets/book.css?v=20261207a">') + masthead("book.html") + '''
+<section class="lp-hero sub-hero">
+  <div class="wrap">
+    <div class="lp-hero-copy reveal">
+      <p class="lp-kicker">Book a call</p>
+      <h1>Pick a time for a 30-minute call.</h1>
+      <p class="lp-lede">Choose a day and a time, add a few details, and send the request from your own email. Fahrnaz confirms with a calendar invitation and a video link.</p>
+    </div>
+    <div class="bk-card" id="book">
+      <div class="bk-about">
+        <div class="bk-who"><img src="assets/hetaw-icon.png?v=2" alt="" width="56" height="56"><div><b>Fahrnaz Jayrannejad</b><span>Founder, HETAW · Berlin</span></div></div>
+        <ul class="bk-facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>30 minutes</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Video call: Google Meet, Zoom or Teams, or phone</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Mon to Fri, 10:00–12:00 and 17:00–19:00 Berlin time</span></li>
+        </ul>
+        <div>
+          <p>For practices, endometriosis centres, insurers, research partners, investors and anyone who wants to work with HETAW.</p>
+          <p>The time is not reserved until Fahrnaz confirms it by email.</p>
+        </div>
+      </div>
+      <div class="bk-main" aria-live="polite">
+        <noscript><p class="bk-noscript">The calendar needs JavaScript. You can also write to <a class="mail" href="mailto:fahrnaz@hetaw.de">fahrnaz@hetaw.de</a> and suggest a time.</p></noscript>
+        <div id="pick" class="bk-pick">
+          <div>
+            <div class="bk-step"><h2>Choose a day</h2><small id="range"></small></div>
+            <div class="bk-cal" id="cal" role="group" aria-label="Available days"></div>
+            <p class="bk-tz" id="tz"></p>
+          </div>
+          <div class="bk-times">
+            <div class="bk-step"><h2>Choose a time</h2></div>
+            <h3 id="dayname"></h3>
+            <div id="slots"></div>
+          </div>
+        </div>
+        <div id="details" hidden>
+          <div class="bk-step"><h2>Your details</h2></div>
+          <div class="bk-chip"><div><b id="c-when"></b><br><span id="c-local"></span></div><button class="bk-link" type="button" id="change">Change time</button></div>
+          <form id="form" class="bk-form" novalidate>
+            <div class="bk-f"><label for="f-name">Name</label><input id="f-name" autocomplete="name" required></div>
+            <div class="bk-f"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+            <div class="bk-f bk-w"><label for="f-org">Organisation and role <i>(optional)</i></label><input id="f-org" autocomplete="organization"></div>
+            <div class="bk-f"><label for="f-topic">What is the call about?</label>
+              <select id="f-topic" required><option value="">Choose one</option><option>Practice: early-access list or pilot</option><option>Clinical or research collaboration</option><option>Health insurer cooperation</option><option>Investment or funding</option><option>Co-founder or joining the team</option><option>Accelerator, programme or partnership</option><option>Something else</option></select></div>
+            <div class="bk-f"><label for="f-video">How should we meet?</label>
+              <select id="f-video"><option>Google Meet</option><option>Zoom</option><option>Microsoft Teams</option><option>Phone</option></select></div>
+            <div class="bk-f bk-w"><label for="f-note">Anything to prepare? <i>(optional)</i></label><textarea id="f-note"></textarea>
+              <p class="bk-hint">Please do not include patient or health data. This form stores and sends nothing; it only prepares an email that you send yourself.</p></div>
+            <p class="bk-hint bk-err" id="err" role="alert"></p>
+            <div class="bk-row"><button class="bk-btn" type="submit">Prepare my request</button><button class="bk-btn bk-ghost" type="button" id="back">Back</button></div>
+          </form>
+        </div>
+        <div id="done" class="bk-done" hidden>
+          <h2>Your request is ready to send</h2>
+          <div class="bk-chip"><div><b id="d-when"></b><br><span id="d-local"></span></div></div>
+          <div class="bk-row"><a class="bk-btn" id="mail" href="mailto:fahrnaz@hetaw.de">Open in my email app</a><button class="bk-btn bk-ghost" type="button" id="copy">Copy message</button><button class="bk-link" type="button" id="again" style="margin-left:0">Pick another time</button></div>
+          <p>If your email app does not open, copy the message below and send it to <span class="bk-addr" id="addr"></span>.</p>
+          <div class="bk-msg" id="msg"></div>
+          <p class="bk-note">The time is not reserved until Fahrnaz confirms. You will get a calendar invitation with the video link by email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+''' + contact("Prefer to write first?", cards=False).replace("{CTA_SINGLE}","mailto:fahrnaz@hetaw.de?subject=HETAW%20%E2%80%94%20enquiry&body=Hello%20Fahrnaz%2C%0A%0A").replace("{CTA_LABEL}","Write to Fahrnaz").replace('<script src="assets/motion.js', '<script src="assets/book.js?v=20261207a" defer></script>\n<script src="assets/motion.js')
+
 for name, html in [("index.html", index), ("how-it-works.html", how), ("for-practices.html", practices),
-                   ("for-partners.html", partners), ("about.html", about)]:
+                   ("for-partners.html", partners), ("about.html", about), ("book.html", book)]:
     (ROOT / name).write_text(html, encoding="utf-8")
     print("wrote", name, len(html))

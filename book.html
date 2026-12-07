@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call with HETAW</title>
+<meta name="description" content="Pick a time for a 30-minute video call with Fahrnaz Jayrannejad, founder of HETAW. Weekdays 10:00–12:00 and 17:00–19:00 Berlin time.">
+<link rel="canonical" href="https://hetaw.de/book.html">
+<meta property="og:title" content="Book a call with HETAW">
+<meta property="og:description" content="Pick a time for a 30-minute video call with Fahrnaz Jayrannejad, founder of HETAW. Weekdays 10:00–12:00 and 17:00–19:00 Berlin time.">
+<meta property="og:image" content="https://hetaw.de/assets/hetaw-wordmark.jpg?v=2">
+<meta property="og:url" content="https://hetaw.de/book.html">
+<meta name="theme-color" content="#0B1A33">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261207a">
+<link rel="stylesheet" href="assets/book.css?v=20261207a">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HETAW home">
+      <img src="assets/hetaw-icon.png?v=2" alt="" width="36" height="36">
+      <span>HETAW</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="how-it-works.html">How it works</a>
+      <a href="for-practices.html">For practices</a>
+      <a href="for-partners.html">For partners</a>
+      <a href="about.html">About</a>
+      <a href="book.html" aria-current="page">Book a call</a>
+      <a class="cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="lp-hero sub-hero">
+  <div class="wrap">
+    <div class="lp-hero-copy reveal">
+      <p class="lp-kicker">Book a call</p>
+      <h1>Pick a time for a 30-minute call.</h1>
+      <p class="lp-lede">Choose a day and a time, add a few details, and send the request from your own email. Fahrnaz confirms with a calendar invitation and a video link.</p>
+    </div>
+    <div class="bk-card" id="book">
+      <div class="bk-about">
+        <div class="bk-who"><img src="assets/hetaw-icon.png?v=2" alt="" width="56" height="56"><div><b>Fahrnaz Jayrannejad</b><span>Founder, HETAW · Berlin</span></div></div>
+        <ul class="bk-facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>30 minutes</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Video call: Google Meet, Zoom or Teams, or phone</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Mon to Fri, 10:00–12:00 and 17:00–19:00 Berlin time</span></li>
+        </ul>
+        <div>
+          <p>For practices, endometriosis centres, insurers, research partners, investors and anyone who wants to work with HETAW.</p>
+          <p>The time is not reserved until Fahrnaz confirms it by email.</p>
+        </div>
+      </div>
+      <div class="bk-main" aria-live="polite">
+        <noscript><p class="bk-noscript">The calendar needs JavaScript. You can also write to <a class="mail" href="mailto:fahrnaz@hetaw.de">fahrnaz@hetaw.de</a> and suggest a time.</p></noscript>
+        <div id="pick" class="bk-pick">
+          <div>
+            <div class="bk-step"><h2>Choose a day</h2><small id="range"></small></div>
+            <div class="bk-cal" id="cal" role="group" aria-label="Available days"></div>
+            <p class="bk-tz" id="tz"></p>
+          </div>
+          <div class="bk-times">
+            <div class="bk-step"><h2>Choose a time</h2></div>
+            <h3 id="dayname"></h3>
+            <div id="slots"></div>
+          </div>
+        </div>
+        <div id="details" hidden>
+          <div class="bk-step"><h2>Your details</h2></div>
+          <div class="bk-chip"><div><b id="c-when"></b><br><span id="c-local"></span></div><button class="bk-link" type="button" id="change">Change time</button></div>
+          <form id="form" class="bk-form" novalidate>
+            <div class="bk-f"><label for="f-name">Name</label><input id="f-name" autocomplete="name" required></div>
+            <div class="bk-f"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" required></div>
+            <div class="bk-f bk-w"><label for="f-org">Organisation and role <i>(optional)</i></label><input id="f-org" autocomplete="organization"></div>
+            <div class="bk-f"><label for="f-topic">What is the call about?</label>
+              <select id="f-topic" required><option value="">Choose one</option><option>Practice: early-access list or pilot</option><option>Clinical or research collaboration</option><option>Health insurer cooperation</option><option>Investment or funding</option><option>Co-founder or joining the team</option><option>Accelerator, programme or partnership</option><option>Something else</option></select></div>
+            <div class="bk-f"><label for="f-video">How should we meet?</label>
+              <select id="f-video"><option>Google Meet</option><option>Zoom</option><option>Microsoft Teams</option><option>Phone</option></select></div>
+            <div class="bk-f bk-w"><label for="f-note">Anything to prepare? <i>(optional)</i></label><textarea id="f-note"></textarea>
+              <p class="bk-hint">Please do not include patient or health data. This form stores and sends nothing; it only prepares an email that you send yourself.</p></div>
+            <p class="bk-hint bk-err" id="err" role="alert"></p>
+            <div class="bk-row"><button class="bk-btn" type="submit">Prepare my request</button><button class="bk-btn bk-ghost" type="button" id="back">Back</button></div>
+          </form>
+        </div>
+        <div id="done" class="bk-done" hidden>
+          <h2>Your request is ready to send</h2>
+          <div class="bk-chip"><div><b id="d-when"></b><br><span id="d-local"></span></div></div>
+          <div class="bk-row"><a class="bk-btn" id="mail" href="mailto:fahrnaz@hetaw.de">Open in my email app</a><button class="bk-btn bk-ghost" type="button" id="copy">Copy message</button><button class="bk-link" type="button" id="again" style="margin-left:0">Pick another time</button></div>
+          <p>If your email app does not open, copy the message below and send it to <span class="bk-addr" id="addr"></span>.</p>
+          <div class="bk-msg" id="msg"></div>
+          <p class="bk-note">The time is not reserved until Fahrnaz confirms. You will get a calendar invitation with the video link by email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow-contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <p class="overline light">What you can do now</p>
+        <h2>Prefer to write first?</h2>
+        <p class="cta-next">Each button opens a short pre-addressed email. You will hear back within two working days with a proposal for a 20-minute call. Or write directly: <a class="mail" href="mailto:fahrnaz@hetaw.de">fahrnaz@hetaw.de</a>. You can also <a class="mail" href="book.html">pick a time for a 30-minute call</a>.</p>
+      </div>
+      <div class="cta-cards cta-cards-1">
+        <div class="cta-card"><a class="pill pill-gold" href="mailto:fahrnaz@hetaw.de?subject=HETAW%20%E2%80%94%20enquiry&body=Hello%20Fahrnaz%2C%0A%0A">Write to Fahrnaz</a></div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-brand">
+        <img src="assets/hetaw-icon.png" alt="" width="72" height="72">
+        <div>
+          <span class="brand-small"><b>HETAW<sup class="tm">™</sup></b><span>· Berlin</span></span>
+          <p class="disclaimer">HETAW is a decision-support tool in development. It does not diagnose and is not yet available for clinical use. HETAW™ is an EU trade mark application (EUIPO No. 019447062).</p>
+        </div>
+      </div>
+      <nav aria-label="Legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    </div>
+  </footer>
+</section>
+
+</main>
+<script src="assets/book.js?v=20261207a" defer></script>
+<script src="assets/motion.js?v=20261207a" defer></script>
+</body>
+</html>
